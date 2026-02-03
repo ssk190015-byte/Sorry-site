@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        :root { --love-red: #ff4d6d; --bg-pink: #fff0f3; }
+        body {
+            margin: 0; padding: 0; background: var(--bg-pink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            height: 100vh; overflow: hidden; text-align: center;
+        }
+        .card {
+            width: 85%; max-width: 380px; background: white;
+            padding: 35px 25px; border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+            position: relative; z-index: 10;
+        }
+        .gif-container img { width: 100%; border-radius: 25px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        h1 { color: var(--love-red); font-size: 1.6rem; margin-top: 0; }
+        p { color: #555; font-size: 1.05rem; line-height: 1.6; min-height: 80px; }
+        .btn-area { position: relative; height: 160px; display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+        
+        button {
+            padding: 16px 35px; border-radius: 50px; border: none;
+            font-weight: bold; font-size: 1.1rem; cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            touch-action: manipulation;
+        }
+        #primaryBtn { background: var(--love-red); color: white; width: 100%; z-index: 20; }
+        #secondaryBtn { 
+            background: #f0f0f0; color: #888; position: absolute; 
+            top: 85px; z-index: 15; white-space: nowrap;
+        }
+        .decor { position: fixed; pointer-events: none; z-index: 1; animation: floatUp 5s linear forwards; }
+        @keyframes floatUp { from { transform: translateY(100vh); opacity: 1; } to { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="gif-container">
+            <img id="displayGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG5uYnd3Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/OPU6wUKARAy4M/giphy.gif">
+        </div>
+        <h1 id="titleText">I've been thinking... 🥺</h1>
+        <p id="bodyText">I hate that we had that fight. It's been weighing on me all day because you're the last person I ever want to hurt. Can we talk?</p>
+
+        <div class="btn-area">
+            <button id="primaryBtn">Yes, let's talk ❤️</button>
+            <button id="secondaryBtn" style="display: none;">No 😤</button>
+        </div>
+    </div>
+
+    <script>
+        const pBtn = document.getElementById('primaryBtn');
+        const sBtn = document.getElementById('secondaryBtn');
+        const title = document.getElementById('titleText');
+        const body = document.getElementById('bodyText');
+        const img = document.getElementById('displayGif');
+        
+        let stage = 1;
+
+        const content = {
+            2: {
+                title: "I'm so sorry... 🌹",
+                body: "I was being a bit of a goober. I promise to listen better and be more patient. Do you think you could forgive me?",
+                btn: "I Forgive You ✨",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG5uYnd3Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/v9G3NGdE81nVK/giphy.gif"
+            },
+            3: {
+                title: "You're the best! 🥰",
+                body: "That means the world to me. I feel 1000x better now. Since we're officially back on good terms, I have a big question...",
+                btn: "What is it? 👀",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG5uYnd3Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif"
+            },
+            4: {
+                title: "Be My Valentine? 🌹",
+                body: "I want to make it up to you and show you how much I care. So... will you make me the luckiest person and be my Valentine?",
+                btn: "YES! 💖",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG5uYnd3Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpNUMo/giphy.gif"
+            },
+            5: {
+                title: "WOOHOO! 🎉❤️",
+                body: "I promise this will be our best Valentine's yet. I'm going to spend every day making sure you know how loved you are. I love you! ✨🧸",
+                gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG5uYnd3Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif"
+            }
+        };
+
+        pBtn.addEventListener('click', () => {
+            stage++;
+            if (content[stage]) {
+                title.innerText = content[stage].title;
+                body.innerHTML = content[stage].body;
+                img.src = content[stage].gif;
+                if (content[stage].btn) pBtn.innerText = content[stage].btn;
+
+                if (stage === 4) {
+                    sBtn.style.display = "block"; // Show the "No" button for the prank
+                }
+                if (stage === 5) {
+                    pBtn.style.display = "none";
+                    sBtn.style.display = "none";
+                    setInterval(spawnDecor, 200);
+                }
+            }
+        });
+
+        const moveNo = (e) => {
+            if (stage !== 4) return;
+            e.preventDefault();
+            const x = Math.random() * (window.innerWidth - sBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - sBtn.offsetHeight);
+            sBtn.style.position = "fixed";
+            sBtn.style.left = x + "px";
+            sBtn.style.top = y + "px";
+            
+            const pleas = ["Wait!", "Nope! 😜", "Wrong one!", "Try again!", "Please? 🥺"];
+            sBtn.innerText = pleas[Math.floor(Math.random() * pleas.length)];
+        };
+
+        sBtn.addEventListener('touchstart', moveNo);
+        sBtn.addEventListener('mouseover', moveNo);
+
+        function spawnDecor() {
+            const icons = ['❤️', '💖', '✨', '🌹', '🧸', '🌸'];
+            const d = document.createElement('div');
+            d.className = 'decor';
+            d.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            d.style.left = Math.random() * 100 + 'vw';
+            d.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(d);
+            setTimeout(() => d.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
